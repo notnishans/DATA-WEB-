@@ -1,15 +1,8 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Movie.aspx.cs" Inherits="CW.Movie" %>
+﻿<%@ Page Title="Movie" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Movie.aspx.cs" Inherits="CW.Movie" %>
 
-<!DOCTYPE html>
-
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title></title>
-</head>
-
-<body>
-    <form id="form1" runat="server">
-        <div>
+<asp:Content ID="MovieContent" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="soft-card">
+        <h3>Movie Details</h3>
             <asp:FormView ID="FormView1" runat="server" AllowPaging="True" DataKeyNames="MOVIEID" DataSourceID="SqlDataSource1" DefaultMode="ReadOnly">
                 <EditItemTemplate>
                     MOVIEID:
@@ -121,7 +114,5 @@
                     <asp:Parameter Name="MOVIEID" Type="Int32" />
                 </DeleteParameters>
             </asp:SqlDataSource>
-        </div>
-    </form>
-</body>
-</html>
+    </div>
+</asp:Content>

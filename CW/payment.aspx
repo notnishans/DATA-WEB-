@@ -1,14 +1,8 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="payment.aspx.cs" Inherits="CW.payment" %>
+﻿<%@ Page Title="Payment" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="payment.aspx.cs" Inherits="CW.payment" %>
 
-<!DOCTYPE html>
-
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title></title>
-</head>
-<body>
-    <form id="form1" runat="server">
-        <div>
+<asp:Content ID="PaymentContent" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="soft-card">
+        <h3>Payment Details</h3>
             <asp:FormView ID="FormView1" runat="server" AllowPaging="True" DataKeyNames="PAYMENTID" DataSourceID="SqlDataSource1" DefaultMode="ReadOnly">
                 <EditItemTemplate>
                     PAYMENTID:
@@ -122,7 +116,5 @@
                     <asp:Parameter Name="PAYMENTID" Type="Int32" />
                 </DeleteParameters>
             </asp:SqlDataSource>
-        </div>
-    </form>
-</body>
-</html>
+    </div>
+</asp:Content>

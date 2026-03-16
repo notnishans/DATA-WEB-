@@ -1,15 +1,8 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Theater.aspx.cs" Inherits="CW.Theater" %>
+﻿<%@ Page Title="Theater" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Theater.aspx.cs" Inherits="CW.Theater" %>
 
-<!DOCTYPE html>
-
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title></title>
-</head>
-
-<body>
-    <form id="form1" runat="server">
-        <div>
+<asp:Content ID="TheaterContent" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="soft-card">
+        <h3>Theater Details</h3>
             <asp:FormView ID="FormView1" runat="server" AllowPaging="True" DataKeyNames="THEATERID" DataSourceID="SqlDataSource1" DefaultMode="ReadOnly">
                 <EditItemTemplate>
                     THEATERID:
@@ -89,7 +82,5 @@
                     <asp:Parameter Name="THEATERID" Type="Int32" />
                 </DeleteParameters>
             </asp:SqlDataSource>
-        </div>
-    </form>
-</body>
-</html>
+    </div>
+</asp:Content>

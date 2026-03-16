@@ -1,13 +1,8 @@
-<%@ Page Language="C#" %>
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title>Ticket Details</title>
-</head>
-<body>
-    <form id="form1" runat="server">
-        <div>
-            <h3>Ticket Details</h3>
+<%@ Page Title="Ticket" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" %>
+
+<asp:Content ID="TicketContent" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="soft-card">
+        <h3>Ticket Details</h3>
             <asp:FormView ID="FormView1" runat="server" DataSourceID="SqlDataSource1" DataKeyNames="TICKETID" DefaultMode="ReadOnly">
                 <EditItemTemplate>
                     TICKETID:
@@ -140,7 +135,5 @@
                 ConnectionString="<%$ ConnectionStrings:ConnectionString %>"
                 ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>"
                 SelectCommand="SELECT &quot;SEATID&quot; FROM &quot;SEAT&quot; ORDER BY &quot;SEATID&quot;" />
-        </div>
-    </form>
-</body>
-</html>
+    </div>
+</asp:Content>

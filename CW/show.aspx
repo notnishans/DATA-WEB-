@@ -1,14 +1,8 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="show.aspx.cs" Inherits="CW.show" %>
+﻿<%@ Page Title="Show" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="show.aspx.cs" Inherits="CW.show" %>
 
-<!DOCTYPE html>
-
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title></title>
-</head>
-<body>
-    <form id="form1" runat="server">
-        <div>
+<asp:Content ID="ShowContent" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="soft-card">
+        <h3>Show Details</h3>
             <asp:FormView ID="FormView1" runat="server" AllowPaging="True" DataKeyNames="SHOWID" DataSourceID="SqlDataSource1" DefaultMode="ReadOnly">
                 <EditItemTemplate>
                     SHOWID:
@@ -164,7 +158,5 @@
                     <asp:Parameter Name="SHOWID" Type="Int32" />
                 </DeleteParameters>
             </asp:SqlDataSource>
-        </div>
-    </form>
-</body>
-</html>
+    </div>
+</asp:Content>

@@ -1,5 +1,7 @@
-<%@ Page Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" Inherits="System.Web.UI.Page" %>
+<%@ Page Title="Movie Occupancy Report" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="soft-card">
     <h3>Movie Occupancy Top 3 Theaters</h3>
     <asp:Label ID="Label1" runat="server" Text="Select Movie: " />
     <asp:DropDownList ID="ddlMovie" runat="server" DataSourceID="SqlMovies" DataTextField="MOVIETITLE" DataValueField="MOVIEID" AutoPostBack="True" />
@@ -28,4 +30,5 @@
             <asp:ControlParameter Name="MOVIEID" ControlID="ddlMovie" PropertyName="SelectedValue" Type="Int32" />
         </SelectParameters>
     </asp:SqlDataSource>
+    </div>
 </asp:Content>

@@ -1,5 +1,7 @@
-<%@ Page Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" Inherits="System.Web.UI.Page" %>
+<%@ Page Title="User Ticket Report" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="soft-card">
     <h3>User Ticket Report (Last 6 Months)</h3>
     <asp:Label ID="Label1" runat="server" Text="Select User: " />
     <asp:DropDownList ID="ddlUser" runat="server" DataSourceID="SqlUsers" DataTextField="USERNAME" DataValueField="USERID" AutoPostBack="True" />
@@ -18,4 +20,5 @@
             <asp:ControlParameter Name="USERID" ControlID="ddlUser" PropertyName="SelectedValue" Type="Int32" />
         </SelectParameters>
     </asp:SqlDataSource>
+    </div>
 </asp:Content>

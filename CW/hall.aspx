@@ -1,14 +1,8 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="hall.aspx.cs" Inherits="CW.hall" %>
+﻿<%@ Page Title="Hall" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="hall.aspx.cs" Inherits="CW.hall" %>
 
-<!DOCTYPE html>
-
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title></title>
-</head>
-<body>
-    <form id="form1" runat="server">
-        <div>
+<asp:Content ID="HallContent" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="soft-card">
+        <h3>Hall Details</h3>
             <asp:FormView ID="FormView1" runat="server" AllowPaging="True" DataKeyNames="HALLID" DataSourceID="SqlDataSource1" DefaultMode="ReadOnly">
                 <EditItemTemplate>
                     HALLID:
@@ -122,7 +116,5 @@
                     <asp:Parameter Name="HALLID" Type="Int32" />
                 </DeleteParameters>
             </asp:SqlDataSource>
-        </div>
-    </form>
-</body>
-</html>
+    </div>
+</asp:Content>

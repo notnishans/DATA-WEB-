@@ -1,13 +1,8 @@
-<%@ Page Language="C#" %>
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title>User Details</title>
-</head>
-<body>
-    <form id="form1" runat="server">
-        <div>
-            <h3>User Details</h3>
+<%@ Page Title="User" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" %>
+
+<asp:Content ID="UserContent" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="soft-card">
+        <h3>User Details</h3>
             <asp:FormView ID="FormView1" runat="server" DataSourceID="SqlDataSource1" DataKeyNames="USERID" DefaultMode="ReadOnly">
                 <EditItemTemplate>
                     USERID:
@@ -84,7 +79,5 @@
                     <asp:Parameter Name="USERID" Type="Int32" />
                 </DeleteParameters>
             </asp:SqlDataSource>
-        </div>
-    </form>
-</body>
-</html>
+    </div>
+</asp:Content>

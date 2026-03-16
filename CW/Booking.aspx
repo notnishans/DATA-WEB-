@@ -1,13 +1,8 @@
-<%@ Page Language="C#" %>
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title>Booking Details</title>
-</head>
-<body>
-    <form id="form1" runat="server">
-        <div>
-            <h3>Booking Details</h3>
+<%@ Page Title="Booking" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" %>
+
+<asp:Content ID="BookingContent" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="soft-card">
+        <h3>Booking Details</h3>
             <asp:FormView ID="FormView1" runat="server" DataSourceID="SqlDataSource1" DataKeyNames="BOOKINGID" DefaultMode="ReadOnly">
                 <EditItemTemplate>
                     BOOKINGID:
@@ -138,7 +133,5 @@
                 ConnectionString="<%$ ConnectionStrings:ConnectionString %>"
                 ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>"
                 SelectCommand="SELECT &quot;SHOWID&quot; FROM &quot;SHOW&quot; ORDER BY &quot;SHOWID&quot;" />
-        </div>
-    </form>
-</body>
-</html>
+    </div>
+</asp:Content>
