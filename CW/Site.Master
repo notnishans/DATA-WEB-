@@ -1,0 +1,88 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="CW.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Cinema Booking System</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+
+        <style>
+            body { background-color: #f5f7fa; }
+            .app-navbar { background: linear-gradient(90deg, #1f2937, #111827); }
+            .app-navbar .navbar-brand { font-weight: 700; }
+            .dashboard-link { border-radius: 10px; padding: 8px 12px; margin: 2px; }
+            .dashboard-link:hover { background-color: rgba(255,255,255,.12); }
+            .body-content { margin-top: 24px; }
+            .app-footer { color: #6b7280; }
+        </style>
+
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark app-navbar">
+            <div class="container">
+                <a class="navbar-brand" runat="server" href="~/">🎬 Cinema Booking System</a>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item"><a class="nav-link dashboard-link" runat="server" href="~/Default.aspx">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link dashboard-link" runat="server" href="~/User.aspx">User</a></li>
+                        <li class="nav-item"><a class="nav-link dashboard-link" runat="server" href="~/Movie.aspx">Movie</a></li>
+                        <li class="nav-item"><a class="nav-link dashboard-link" runat="server" href="~/Theater.aspx">Theater</a></li>
+                        <li class="nav-item"><a class="nav-link dashboard-link" runat="server" href="~/hall.aspx">Hall</a></li>
+                        <li class="nav-item"><a class="nav-link dashboard-link" runat="server" href="~/show.aspx">Show</a></li>
+                        <li class="nav-item"><a class="nav-link dashboard-link" runat="server" href="~/Booking.aspx">Booking</a></li>
+                        <li class="nav-item"><a class="nav-link dashboard-link" runat="server" href="~/Ticket.aspx">Ticket</a></li>
+                        <li class="nav-item"><a class="nav-link dashboard-link" runat="server" href="~/payment.aspx">Payment</a></li>
+                        <li class="nav-item"><a class="nav-link dashboard-link" runat="server" href="~/UserTicketReport.aspx">User Ticket Report</a></li>
+                        <li class="nav-item"><a class="nav-link dashboard-link" runat="server" href="~/TheaterMovieReport.aspx">Theater Movie Report</a></li>
+                        <li class="nav-item"><a class="nav-link dashboard-link" runat="server" href="~/MovieOccupancyReport.aspx">Movie Occupancy Report</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <hr />
+            <footer class="app-footer">
+                <p>&copy; <%: DateTime.Now.Year %> - Cinema Booking System</p>
+            </footer>
+        </div>
+    </form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+</body>
+</html>

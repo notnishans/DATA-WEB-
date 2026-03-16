@@ -1,0 +1,9 @@
+.vs/
+CW/.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.cache
+*.log
+packages/
